@@ -1,0 +1,219 @@
+:root{
+    --accent: #007bff;
+    --accent-dark: #0056b3;
+    --card-bg: rgba(255,255,255,0.72);
+    --card-border: rgba(255,255,255,0.18);
+    --text: #0a0a0a;
+    --muted: #666;
+    --radius: 10px;
+    --input-border: #e1e1e1;
+    --glass-blur: 12px;
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Página */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: url("images/register.png") no-repeat center center/cover;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center; /* centra verticalmente */
+    padding: 2rem;
+    background-color: #eaf3ff; /* fallback si no hay imagen */
+}
+
+/* Contenedor principal */
+.register-container {
+    width: 100%;
+    max-width: 420px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85));
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    padding: 2.25rem;
+    border-radius: calc(var(--radius) + 5px);
+    box-shadow: 0 10px 30px rgba(2,6,23,0.12);
+    border: 1px solid var(--card-border); /* CORRECCIÓN: sintaxis arreglada */
+    color: var(--text);
+}
+
+/* Título */
+.register-container h2 {
+    margin-bottom: 1.6rem;
+    text-align: center;
+    color: #0b2946;
+    font-weight: 700;
+    font-size: 1.35rem;
+    letter-spacing: 0.2px;
+}
+
+/* Grupo de entrada */
+.input-group {
+    position: relative;
+    margin-bottom: 1.25rem;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 0.45rem;
+    color: var(--text);
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+/* Inputs y select */
+.input-group input,
+.input-group select,
+input[type="date"] {
+    width: 100%;
+    padding: 12px 44px 12px 14px;
+    border: 1.8px solid var(--input-border);
+    border-radius: 8px;
+    background-color: rgba(255,255,255,0.6);
+    font-size: 15px;
+    color: var(--text);
+    transition: border-color 180ms ease, box-shadow 180ms ease, transform 120ms ease;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.input-group input::placeholder,
+input[type="date"]::placeholder {
+    color: var(--muted);
+    opacity: 1;
+}
+
+/* Focus accesible */
+.input-group input:focus,
+.input-group select:focus,
+input[type="date"]:focus {
+    border-color: var(--accent);
+    box-shadow: 0 6px 20px rgba(0,123,255,0.12);
+}
+
+.input-group input:focus-visible,
+.input-group select:focus-visible,
+input[type="date"]:focus-visible {
+    outline: 3px solid rgba(0,123,255,0.12);
+    outline-offset: 2px;
+}
+
+/* Iconos dentro del input */
+.input-group i {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%); /* CORRECCIÓN: centrar verticalmente */
+    color: var(--accent);
+    font-size: 18px;
+    cursor: pointer;
+    opacity: 0.95;
+}
+
+/* Ajustes para inputs tipo date (más consistente) */
+input[type="date"] {
+    color: var(--text);
+    background-color: transparent;
+}
+
+/* Oculta indicadores por defecto en WebKit sin romper accesibilidad */
+input[type="date"]::-webkit-calendar-picker-indicator {
+    opacity: 0.85;
+    cursor: pointer;
+}
+
+/* Select estilo personalizado: flecha usando background */
+select {
+    padding-right: 44px;
+    background-image: linear-gradient(45deg,transparent 50%, var(--accent) 50%),
+                      linear-gradient(135deg,var(--accent) 50%, transparent 50%);
+    background-position: calc(100% - 18px) calc(1em + 2px), calc(100% - 13px) calc(1em + 2px);
+    background-size: 6px 6px, 6px 6px;
+    background-repeat: no-repeat;
+}
+
+/* Botón */
+.register-container button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 160ms ease, box-shadow 160ms ease;
+    margin-bottom: 1rem;
+}
+
+.register-container button:hover,
+.register-container button:focus {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(0,123,255,0.18);
+}
+
+/* Enlace a login */
+.login-link {
+    text-align: center;
+    font-size: 14px;
+}
+
+.login-link p {
+    color: var(--muted);
+    margin-bottom: 6px;
+}
+
+.login-link a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.login-link a:hover,
+.login-link a:focus {
+    text-decoration: underline;
+}
+
+/* Variantes para icon positioning si se usan */
+.input-box.icon-top i { top: 35%; transform: translateY(-35%); }
+.input-box.icon-center i { top: 50%; transform: translateY(-50%); }
+
+/* Responsive */
+@media (max-width: 768px) {
+    body { padding: 18px 12px; }
+    .register-container { padding: 1.5rem; margin-top: 6vh; }
+}
+
+@media (max-width: 480px) {
+    body { padding: 14px 10px; }
+    .register-container { padding: 1.25rem; border-radius: 12px; }
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+}
+
+/* Modo oscuro opcional */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --card-bg: rgba(8,10,16,0.6);
+        --card-border: rgba(255,255,255,0.06);
+    }
+    .register-container {
+        background: linear-gradient(180deg, rgba(10,14,20,0.8), rgba(10,14,20,0.7));
+        color: #e6eef9;
+        box-shadow: 0 8px 28px rgba(1,4,10,0.6);
+    }
+    input, select { background-color: rgba(255,255,255,0.03); color: #e6eef9; border-color: rgba(255,255,255,0.06); }
+}
+
+
